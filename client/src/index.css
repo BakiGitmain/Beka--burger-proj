@@ -3,30 +3,7 @@
     padding: 0;
     box-sizing: border-box;
 }
-.burger-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 
-/* 🔥 LEFT FADE */
-.burger-wrapper::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 30%; /* control fade width */
-  height: 100%;
-
-  background: linear-gradient(
-    to right,
-    #0A0F0E 0%,
-    rgba(10, 15, 14, 0.8) 50%,
-    rgba(10, 15, 14, 0) 100%
-  );
-
-  pointer-events: none;
-}
 /* =========================
    DEFAULT / DESKTOP FIRST
    ========================= */
@@ -36,8 +13,9 @@
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
-  background: #0A0F0E;
+  background: #070d0d;;
   overflow: hidden;
+  margin-top: -2px;
 }
 
 .burger-wrapper {
@@ -50,7 +28,7 @@
   height: auto;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.174));
 }
 
 .burger-wrapper::before {
@@ -58,14 +36,18 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 30%;
+
+  width: 35%; /* smaller = smoother */
   height: 100%;
+
   background: linear-gradient(
     to right,
-    #0A0F0E 0%,
-    rgba(10, 15, 14, 0.8) 50%,
-    rgba(10, 15, 14, 0) 100%
+    #091413 0%,            /* invisible start */
+    rgba(9, 20, 19, 0.6) 30%, 
+    rgba(9, 20, 19, 0.2) 60%, 
+    rgba(9, 20, 19, 0) 100%   /* fully transparent */
   );
+
   pointer-events: none;
 }
 
@@ -287,7 +269,7 @@
     height: auto;
     display: block;
     object-fit: contain;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.168));
   }
 
   .burger-wrapper::before {
