@@ -1,0 +1,156 @@
+.header-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #091413;
+    width: 100%;
+}
+
+.logo {
+    width: 11vh;
+    margin-right: 30px;
+    margin-bottom: 10px;
+}
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    gap: 50px;
+    font-weight: bolder;
+}
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  padding: 5px 0;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* 🔥 underline (hidden at start) */
+.nav-links a.active {
+  color: #ffb300;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ffb300;
+  border-radius: 2px;  
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+.chartbtn {
+    display: flex;            
+    align-items: center;      
+    gap: 8px;    
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: transparent;
+    border: 2px solid #ffb300;
+    color: white;
+    cursor: pointer;
+    margin-right: 50px;
+    transition: 0.3s;
+}
+.chartbtn:hover {
+  background: #ffb300;
+  color: #091413;
+}
+.cartbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  margin: 3%;
+}
+
+.menu-icon span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 9%;
+    right: 0px;
+
+    background: #091413;
+    width: 100%;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+
+    /* 🔥 POP ANIMATION (closed state) */
+    transform: scale(0.3);
+    opacity: 0;
+
+    /* 🔥 THIS makes it pop from hamburger */
+    transform-origin: top right;
+
+    pointer-events: none;
+
+    transition: 
+      transform 0.25s cubic-bezier(0.25, 1.5, 0.5, 1),
+      opacity 0.2s ease;
+  }
+
+  /* 🔥 OPEN STATE */
+  .nav-links.open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+ 
+}
+.menu-icon.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-icon.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-icon.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+@media (max-width: 768px) {
+  .menu-icon {
+    display: flex;
+  }
+}
