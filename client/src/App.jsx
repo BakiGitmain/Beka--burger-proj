@@ -1,5 +1,6 @@
 import React from "react";
 import axios from "axios";
+import Header from "./components/header";
 function App() {
     const [message, setMessage] = React.useState("");
     const handleGet = async () => {
@@ -11,8 +12,8 @@ function App() {
   return (
 
     <div>
-      <h1>{message}</h1>
-      <button onClick={handleGet}>Get Message</button>
+      <Header />
+
     </div>
   );
 }
