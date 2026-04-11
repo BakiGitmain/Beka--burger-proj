@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import "./header.css";
 import logo from "../assets/logo.png";
 import { FaCartArrowDown } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom"; // 🔥 ADD
 
 function Header() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
+  const location = useLocation(); // 🔥 ADD
 
   return (
     <header>
@@ -15,59 +17,55 @@ function Header() {
 
         <div className={`nav-links ${open ? "open" : ""}`}>
 
-          <a
-            href="#"
-            className={active === "home" ? "active" : ""}
-            onClick={(e) => {
-              e.preventDefault();
+          <Link
+            to="/"
+            className={location.pathname === "/" ? "active" : ""}
+            onClick={() => {
               setActive("home");
               setOpen(false);
             }}
           >
             Home
-          </a>
+          </Link>
 
-          <a
-            href="#"
-            className={active === "menu" ? "active" : ""}
-            onClick={(e) => {
-              e.preventDefault();
+          <Link
+            to="/menu"
+            className={location.pathname === "/menu" ? "active" : ""}
+            onClick={() => {
               setActive("menu");
               setOpen(false);
             }}
           >
             Menu
-          </a>
+          </Link>
 
-          <a
-            href="#"
-            className={active === "contact" ? "active" : ""}
-            onClick={(e) => {
-              e.preventDefault();
+          <Link
+            to="/contact"
+            className={location.pathname === "/contact" ? "active" : ""}
+            onClick={() => {
               setActive("contact");
               setOpen(false);
             }}
           >
             Contact
-          </a>
+          </Link>
 
-          <a
-            href="#"
-            className={active === "about" ? "active" : ""}
-            onClick={(e) => {
-              e.preventDefault();
+          <Link
+            to="/about"
+            className={location.pathname === "/about" ? "active" : ""}
+            onClick={() => {
               setActive("about");
               setOpen(false);
             }}
           >
             About
-          </a>
+          </Link>
 
         </div>
 
         <div className="cart-box">
           <button className="chartbtn">
-            <FaCartArrowDown /> Chart
+            <FaCartArrowDown /> Cart
           </button>
         </div>
 
