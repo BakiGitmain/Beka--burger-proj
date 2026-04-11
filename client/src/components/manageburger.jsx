@@ -12,6 +12,7 @@ const [burgers, setBurgers] = useState([]);
     price: "",
     image_url: "",
     category: "",
+    is_popular: false,
   });
 
   const [editingId, setEditingId] = useState(null);
@@ -21,6 +22,7 @@ const [burgers, setBurgers] = useState([]);
   "Pizza",
   "Drink",
   "Chicken",
+  "Burrito",
   "Fries",
   "Dessert",
   "Sandwich"
@@ -49,15 +51,16 @@ const [burgers, setBurgers] = useState([]);
     }));
   };
 
-  const resetForm = () => {
-    setFormData({
-      name: "",
-      price: "",
-      image_url: "",
-      category: "",
-    });
-    setEditingId(null);
-  };
+const resetForm = () => {
+  setFormData({
+    name: "",
+    price: "",
+    image_url: "",
+    category: "",
+    is_popular: false,
+  });
+  setEditingId(null);
+};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -87,15 +90,16 @@ const [burgers, setBurgers] = useState([]);
     }
   };
 
-  const handleEdit = (burger) => {
-    setFormData({
-      name: burger.name,
-      price: burger.price,
-      image_url: burger.image_url,
-      category: burger.category,
-    });
-    setEditingId(burger.id);
-  };
+const handleEdit = (burger) => {
+  setFormData({
+    name: burger.name,
+    price: burger.price,
+    image_url: burger.image_url,
+    category: burger.category,
+    is_popular: burger.is_popular || false,
+  });
+  setEditingId(burger.id);
+};
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm("Are you sure you want to delete this burger?");
@@ -175,7 +179,21 @@ const [burgers, setBurgers] = useState([]);
                 ))}
               </select>
             </div>
-
+              <div className="input-group">
+                <label className="popular-check">
+                  <input
+                    type="checkbox"
+                    checked={formData.is_popular}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        is_popular: e.target.checked,
+                      }))
+                    }
+                  />
+                  Mark as Popular
+                </label>
+              </div>
             <div className="form-buttons">
               <button type="submit" className="save-btn">
                 {editingId ? "Update Burger" : "Add Burger"}

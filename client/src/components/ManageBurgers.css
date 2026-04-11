@@ -361,6 +361,19 @@
 .actions button:hover {
   background: #1d2c29;
 }
+.popular-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 0.95rem;
+}
+
+.popular-check input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
 @media (max-width: 992px) {
   .burger-layout {
     grid-template-columns: 1fr;

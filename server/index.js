@@ -38,7 +38,7 @@ app.get("/burgers", async (req, res) => {
   }
 });
 app.post("/burgers", async (req, res) => {
-  const { name, price, image_url, category } = req.body;
+  const { name, price, image_url, category, is_popular } = req.body;
 
   if (!name || !price || !image_url || !category) {
     return res.status(400).json({ error: "All fields are required" });
@@ -46,10 +46,10 @@ app.post("/burgers", async (req, res) => {
 
   try {
     const result = await db.query(
-      `INSERT INTO burgers (name, price, image_url, category)
-       VALUES ($1, $2, $3, $4)
-       RETURNING *`,
-      [name, price, image_url, category]
+      `INSERT INTO burgers (name, price, image_url, category, is_popular)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING *`,
+      [name, price, image_url, category, is_popular]
     );
 
     res.status(201).json(result.rows[0]);
@@ -60,7 +60,7 @@ app.post("/burgers", async (req, res) => {
 });
 app.put("/burgers/:id", async (req, res) => {
   const { id } = req.params;
-  const { name, price, image_url, category } = req.body;
+  const { name, price, image_url, category, is_popular } = req.body;
 
   if (!name || !price || !image_url || !category) {
     return res.status(400).json({ error: "All fields are required" });
@@ -69,10 +69,10 @@ app.put("/burgers/:id", async (req, res) => {
   try {
     const result = await db.query(
       `UPDATE burgers
-       SET name = $1, price = $2, image_url = $3, category = $4
-       WHERE id = $5
-       RETURNING *`,
-      [name, price, image_url, category, id]
+      SET name = $1, price = $2, image_url = $3, category = $4, is_popular = $5
+      WHERE id = $6
+      RETURNING *`,
+      [name, price, image_url, category, is_popular, id]
     );
 
     if (result.rows.length === 0) {

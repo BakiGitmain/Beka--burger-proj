@@ -478,44 +478,66 @@ body {
 .popular-text h1 span {
     color: #ffb300; 
 }
-.popular-cards {
-    
-    display: inline-block;
-    gap: 20px;
-    flex-direction: row;
-    padding: 2%;
-    justify-content: center; 
-    align-items: center;
-     
+.popular-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
 }
 .card {
-    background: #091413;
-    border-radius: 12px;
-    
-  margin-left: 5%;
-    display: inline-flex; /* 🔥 key change */
+    background: linear-gradient(180deg, #0d1317, #0a1014);
+    border-radius: 18px;
+
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    max-width: 300px; 
-    transition: all 0.25s ease;
+
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
 }
 
+/* 🔥 HOVER */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+}
 .card img {
-    width: auto;        /* 🔥 remove 20% */
-    max-width: 300px;   /* optional limit */
-    height: auto;
+    width: 100%;       /* 🔥 FIX */
+    height: 220px;     /* 🔥 FIX */
+    object-fit: cover; /* 🔥 KEY */
+    margin-bottom: 10px;
+    display: block;
 
-    border-top-right-radius: 8px;
-    border-top-left-radius: 8px;
-    object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.4s ease;
+}
+
+/* 🔥 IMAGE ZOOM */
+.card:hover img {
+    transform: scale(1.05); /* 🔥 softer = cleaner */
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: url("/your-texture.png"); /* 🔥 your image */
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.08; /* 🔥 VERY IMPORTANT (low!) */
+  
+  mix-blend-mode: overlay; /* 🔥 magic */
+
+  pointer-events: none;
+  z-index: 1;
+}
+.card {
+    position: relative;
 }
 .card p {
     white-space: normal;      /* allow wrapping */
     word-wrap: break-word;    /* break long words */
     overflow-wrap: break-word;
-    margin-left: 3%;
+    margin-bottom: 10px;
       color: #E2E8CE;
     font-family: 'IBM Plex Sans KR', sans-serif;
     font-size: 0.95rem;
@@ -524,34 +546,47 @@ body {
     font-family:'IBM Plex Sans KR', sans-serif ;
     font-size: 1.4rem;
     font-weight: 600;
-    margin-left: 3%;
+    margin-top: 5px;
+    margin-top: 6px;
+    margin-bottom: 4px;   
 }
 .card h2 {
     font-family:'IBM Plex Sans KR', sans-serif ;
     font-size: 1.5rem;
     font-weight: 700;
-    margin-left: 7%;
+    
     color:#ffb300;
 }
-.chartbtn1 {
-    display: flex;            
-    align-items: center;      
-    gap: 8px;    
-    padding: 10px 20px;
-    border-radius: 25px;
-    background: transparent;
-    border: 2px solid #ffb300;
-    color: white;
-    cursor: pointer;
-    
-    transition: 0.3s;
-    margin-left: 150px;
-    margin-bottom: 30px;
-    margin-top: -10px;
+.card h3,
+.card p,
+.card h2 {
+    padding: 0 14px;
 }
+.chartbtn1 {
+    width: 90%;
+    margin: 10px auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px;
+    border-radius: 999px;
+
+    border: none;
+    background: #ffb300;
+    color: #111;
+
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+
 .chartbtn1:hover {
-  background: #ffb300;
-  color: #091413;
+    background: #e6a103;
+    transform: translateY(-2px);
 }
 .cartbox1 {
     display: flex;
@@ -634,4 +669,23 @@ body {
     font-family: 'IBM Plex Sans KR', sans-serif;
     color: #E2E8CE;
     font-size: 0.85rem;
+}
+.badge-popular {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  background: rgba(255, 179, 0, 0.9); /* 🔥 yellow */
+  color: #111;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  backdrop-filter: blur(6px);
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 3;
 }
