@@ -2,18 +2,20 @@ import express from "express";
 import cors from "cors";
 import pg from "pg";
 const app = express();
-const port = process.env.PORT || 3000;
+const port = 3000;
 
 app.use(cors({
   origin: "http://192.168.1.2:5173",
 }));
 app.use(express.json());
 const db = new pg.Client({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false,
-  },
+  user: "postgres",
+  host: "localhost",
+  database: "world", 
+  password: "240322",
+  port: 5432,
 });
+
 db.connect()
   .then(() => console.log("PostgreSQL connected"))
   .catch((err) => console.log("DB connection error:", err));
@@ -84,9 +86,7 @@ app.put("/burgers/:id", async (req, res) => {
   }
 });
 
-/* =========================
-   DELETE BURGER
-========================= */
+
 app.delete("/burgers/:id", async (req, res) => {
   const { id } = req.params;
 
