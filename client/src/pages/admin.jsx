@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./admin.css";
-
+import Logo from "../assets/logo.png";
+import Burgers from "../components/manageburger";
 import { 
   FaHome, 
   FaHamburger, 
@@ -46,10 +47,10 @@ function Admin() {
         </div>
 
         <div className="admin-box">
-          <img src="https://i.pravatar.cc/100" alt="admin" />
+          <img src={Logo} alt="admin" />
           <div>
-            <h4>Admin</h4>
-            <p>admin@burgerhouse.com</p>
+            <h4>Beka Admin</h4>
+            <p>Beka burger-shake admin</p>
           </div>
         </div>
 
@@ -105,7 +106,7 @@ function Admin() {
       {/* CONTENT */}
       <div className="admin-content">
         {active === "dashboard" && <h1>Dashboard 📊</h1>}
-        {active === "burgers" && <h1>Manage Burgers 🍔</h1>}
+        {active === "burgers" && <Burgers />}
         {active === "orders" && <h1>Orders 📦</h1>}
       </div>
 

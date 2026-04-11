@@ -1,12 +1,24 @@
 import express from "express";
 import cors from "cors";
-
+import pg from "pg";
 const app = express();
 const port = 3000;
 
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:5173",
+}));
 app.use(express.json());
+const db = new pg.Client({
+  user: "postgres",
+  host: "localhost",
+  database: "world", // change if your db name is different
+  password: "240322",
+  port: 5432,
+});
 
+db.connect()
+  .then(() => console.log("PostgreSQL connected"))
+  .catch((err) => console.log("DB connection error:", err));
 app.post("/login", (req, res) => {
   const { username, password } = req.body;
 
@@ -14,6 +26,86 @@ app.post("/login", (req, res) => {
     res.json({ success: true });
   } else {
     res.json({ success: false });
+  }
+});
+app.get("/burgers", async (req, res) => {
+  try {
+    const result = await db.query("SELECT * FROM burgers ORDER BY id DESC");
+    res.json(result.rows);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to fetch burgers" });
+  }
+});
+app.post("/burgers", async (req, res) => {
+  const { name, price, image_url, category } = req.body;
+
+  if (!name || !price || !image_url || !category) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
+
+  try {
+    const result = await db.query(
+      `INSERT INTO burgers (name, price, image_url, category)
+       VALUES ($1, $2, $3, $4)
+       RETURNING *`,
+      [name, price, image_url, category]
+    );
+
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to add burger" });
+  }
+});
+app.put("/burgers/:id", async (req, res) => {
+  const { id } = req.params;
+  const { name, price, image_url, category } = req.body;
+
+  if (!name || !price || !image_url || !category) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
+
+  try {
+    const result = await db.query(
+      `UPDATE burgers
+       SET name = $1, price = $2, image_url = $3, category = $4
+       WHERE id = $5
+       RETURNING *`,
+      [name, price, image_url, category, id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Burger not found" });
+    }
+
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to update burger" });
+  }
+});
+
+/* =========================
+   DELETE BURGER
+========================= */
+app.delete("/burgers/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const result = await db.query(
+      "DELETE FROM burgers WHERE id = $1 RETURNING *",
+      [id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Burger not found" });
+    }
+
+    res.json({ message: "Burger deleted successfully" });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to delete burger" });
   }
 });
 
