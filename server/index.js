@@ -2,20 +2,18 @@ import express from "express";
 import cors from "cors";
 import pg from "pg";
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(cors({
   origin: "http://192.168.1.2:5173",
 }));
 app.use(express.json());
 const db = new pg.Client({
-  user: "postgres",
-  host: "localhost",
-  database: "world", // change if your db name is different
-  password: "240322",
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
-
 db.connect()
   .then(() => console.log("PostgreSQL connected"))
   .catch((err) => console.log("DB connection error:", err));
