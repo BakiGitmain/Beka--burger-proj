@@ -5,7 +5,7 @@ const app = express();
 const port = 3000;
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: "http://192.168.1.2:5173",
 }));
 app.use(express.json());
 const db = new pg.Client({
@@ -109,6 +109,6 @@ app.delete("/burgers/:id", async (req, res) => {
   }
 });
 
-app.listen(port, () => {
+app.listen(port,"0.0.0.0", () => {
   console.log(`Server running on port ${port}`);
 });

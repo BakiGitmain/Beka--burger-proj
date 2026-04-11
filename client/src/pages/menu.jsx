@@ -33,7 +33,7 @@ const handleFilter = async (type) => {
   setSelectedType(type);
 
   try {
-    const res = await axios.get("http://localhost:3000/burgers");
+    const res = await axios.get("http://192.168.1.2:3000/burgers");
     setItems(res.data);
   } catch (err) {
     console.log("Error fetching menu:", err);
@@ -47,7 +47,7 @@ const handleFilter = async (type) => {
   // 🔥 FETCH DATA (same logic)
   const fetchData = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/burgers");
+      const res = await axios.get("http://192.168.1.2:3000/burgers");
 
       setTimeout(() => {
         setItems(res.data);

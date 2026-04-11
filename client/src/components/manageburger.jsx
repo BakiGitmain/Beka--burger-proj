@@ -30,7 +30,7 @@ const [burgers, setBurgers] = useState([]);
 
   const fetchBurgers = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/burgers");
+      const res = await axios.get("http://192.168.1.2:3000/burgers");
       setBurgers(res.data);
     } catch (err) {
       console.log("Error fetching burgers:", err);
