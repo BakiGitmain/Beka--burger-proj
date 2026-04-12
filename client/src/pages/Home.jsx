@@ -12,8 +12,9 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import "../index.css";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 function Home() {
-
+  const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const { addToCart } = useContext(CartContext);
   // 🔥 FETCH DATA
@@ -50,7 +51,7 @@ console.log(items);
             bold flavors, and a taste you'll never forget.
           </h2>
 
-          <button className="order-btn">
+          <button className="order-btn" onClick={() => navigate("/menu")}>
             Order Now <FaArrowRightLong className="arrow" />
           </button>
         </div>

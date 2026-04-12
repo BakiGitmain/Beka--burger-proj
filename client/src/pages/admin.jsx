@@ -4,7 +4,7 @@ import "./admin.css";
 import Logo from "../assets/logo.png";
 import Burgers from "../components/manageburger";
 import Orders from "../components/Orders";
-
+import Dashboard from "../components/Dashboard";
 import { socket } from "../socket"; 
 import { 
   FaHome, 
@@ -136,7 +136,7 @@ useEffect(() => {
 
       {/* CONTENT */}
       <div className="admin-content">
-        {active === "dashboard" && <h1>Welcome to the Admin Dashboard</h1>}
+        {active === "dashboard" && <Dashboard />}
         {active === "burgers" && <Burgers />}
         {active === "orders" && <Orders />}
       </div>

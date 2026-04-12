@@ -296,7 +296,7 @@ setTimeout(() => {
 
                 <div className="input-group">
                   <span className="input-icon">
-                    <FaUser />
+                    
                   </span>
                   <input
                     type="text"
@@ -309,7 +309,7 @@ setTimeout(() => {
 
                 <div className="input-group">
                   <span className="input-icon">
-                    <FaPhoneAlt />
+                    
                   </span>
                   <input
                     type="text"
@@ -322,7 +322,7 @@ setTimeout(() => {
 
                 <div className="input-group">
                   <span className="input-icon">
-                    <FaPhoneAlt />
+                    
                   </span>
                   <input
                     type="text"
@@ -337,7 +337,7 @@ setTimeout(() => {
                   <>
                     <div className="input-group">
                       <span className="input-icon">
-                        <FaMapMarkerAlt />
+                        
                       </span>
                       <input
                         type="text"

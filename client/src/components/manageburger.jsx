@@ -30,7 +30,7 @@ const [burgers, setBurgers] = useState([]);
 
   const fetchBurgers = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/burgers`);
+      const res = await axios.get(`/api/burgers`);
       setBurgers(res.data);
     } catch (err) {
       console.log("Error fetching burgers:", err);
