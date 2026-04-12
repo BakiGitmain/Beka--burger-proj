@@ -179,21 +179,25 @@ const handleEdit = (burger) => {
                 ))}
               </select>
             </div>
-              <div className="input-group">
-                <label className="popular-check">
-                  <input
-                    type="checkbox"
-                    checked={formData.is_popular}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        is_popular: e.target.checked,
-                      }))
-                    }
-                  />
-                  Mark as Popular
-                </label>
-              </div>
+<div className="input-group">
+  <label className="toggle-wrapper">
+    <span>Mark as Popular</span>
+
+    <div className="toggle-switch">
+      <input
+        type="checkbox"
+        checked={formData.is_popular}
+        onChange={(e) =>
+          setFormData((prev) => ({
+            ...prev,
+            is_popular: e.target.checked,
+          }))
+        }
+      />
+      <span className="slider"></span>
+    </div>
+  </label>
+</div>
             <div className="form-buttons">
               <button type="submit" className="save-btn">
                 {editingId ? "Update Burger" : "Add Burger"}
@@ -244,7 +248,7 @@ const handleEdit = (burger) => {
         {burger.category}
       </span>
 
-      <div className="actions">
+      <div className="burger-actions">
         <button onClick={() => handleEdit(burger)}>
           <FaEdit />
         </button>

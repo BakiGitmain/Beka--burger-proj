@@ -125,6 +125,14 @@ body {
 .hamburger.open {
   transform: translateX(160px); /* 👈 stable movement */
 }
+.notif-badge {
+  background: red;
+  color: white;
+  font-size: 0.7rem;
+  padding: 3px 7px;
+  border-radius: 50px;
+  margin-left: 6px;
+}
 .hamburger {
   position: fixed;
   top: 20px;

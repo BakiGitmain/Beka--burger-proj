@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./orders.css";
+import { socket } from "../socket";
 import {
   FaUser,
   FaPhone,
@@ -8,11 +9,17 @@ import {
   FaTimes,
   FaBox
 } from "react-icons/fa";
-
+import {
+  FaTruck,
+  FaStore,
+  FaUtensils,
+  FaMapMarkerAlt
+} from "react-icons/fa";
 function Orders() {
   const [orders, setOrders] = useState([]);
   const [openOrder, setOpenOrder] = useState(null);
   const [filter, setFilter] = useState("all");
+  const [openLocation, setOpenLocation] = useState(null);
   useEffect(() => {
     fetchOrders();
   }, []);
@@ -57,6 +64,17 @@ const filteredOrders =
   filter === "all"
     ? orders
     : orders.filter((order) => order.status === filter);
+
+useEffect(() => {
+  const handler = (e) => {
+    const order = e.detail;
+    setOrders((prev) => [order, ...prev]);
+  };
+
+  window.addEventListener("new-order-event", handler);
+
+  return () => window.removeEventListener("new-order-event", handler);
+}, []);
   return (
     <div className="orders-page">
 
@@ -146,10 +164,38 @@ const filteredOrders =
                   </span>
                 </span>
 
-                <span className="items-col">
-                  <FaBox />
-                  {getItemsCount(order.items)} Items
-                </span>
+<span className="items-col">
+  <div className="items-wrapper">
+
+    <div className="items-count">
+      <FaBox />
+      <span>{getItemsCount(order.items)} Items</span>
+    </div>
+
+    <div
+      className={`order-type ${order.order_type}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (order.order_type === "delivery") {
+          setOpenLocation(
+            openLocation === order.id ? null : order.id
+          );
+        }
+      }}
+    >
+      {order.order_type === "delivery" && <FaTruck />}
+      {order.order_type === "pickup" && <FaStore />}
+      {order.order_type === "dinein" && <FaUtensils />}
+
+      <span>
+        {order.order_type === "delivery" && "Delivery"}
+        {order.order_type === "pickup" && "Pickup"}
+        {order.order_type === "dinein" && "Dine-in"}
+      </span>
+    </div>
+
+  </div>
+</span>
 
                 <span className="total-col">
                   ETB {order.total}
@@ -215,7 +261,14 @@ const filteredOrders =
 
                 </div>
               )}
-
+              {openLocation === order.id && order.order_type === "delivery" && (
+                <div className="location-dropdown">
+                  <FaMapMarkerAlt />
+                  <span>
+                    {order.location} - {order.address}
+                  </span>
+                </div>
+              )}
             </div>
           ))
         )}

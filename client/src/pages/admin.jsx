@@ -4,24 +4,45 @@ import "./admin.css";
 import Logo from "../assets/logo.png";
 import Burgers from "../components/manageburger";
 import Orders from "../components/Orders";
+
+import { socket } from "../socket"; 
 import { 
   FaHome, 
   FaHamburger, 
   FaClipboardList, 
   FaSignOutAlt 
 } from "react-icons/fa";
+import { RiH1 } from "react-icons/ri";
 
 function Admin() {
   const navigate = useNavigate();
 
   const [active, setActive] = useState("dashboard");
   const [open, setOpen] = useState(false); // 🔥 sidebar toggle
-
+  const [newOrders, setNewOrders] = useState(0);
   useEffect(() => {
     return () => {
       sessionStorage.removeItem("loggedIn");
     };
   }, []);
+
+useEffect(() => {
+  socket.on("new-order", (order) => {
+    console.log("🔥 NEW ORDER GLOBAL", order);
+
+    if (active === "orders") {
+      // 👉 update UI instantly if on orders page
+      window.dispatchEvent(
+        new CustomEvent("new-order-event", { detail: order })
+      );
+    } else {
+      // 👉 show badge if not on orders page
+      setNewOrders((prev) => prev + 1);
+    }
+  });
+
+  return () => socket.off("new-order");
+}, [active]);
 
   return (
     <div className="admin-container">
@@ -82,12 +103,21 @@ function Admin() {
           <div
             className={`menu-item ${active === "orders" ? "active" : ""}`}
             onClick={() => {
+              if (active !== "orders") {
+                setNewOrders(0); // 🔥 only reset when switching
+              }
+
               setActive("orders");
               setOpen(false);
             }}
           >
             <FaClipboardList />
-            <span>Orders</span>
+            <span>
+            Orders
+            {newOrders > 0 && (
+              <span className="notif-badge">{newOrders}</span>
+            )}
+          </span>
           </div>
 
           <div
@@ -106,7 +136,7 @@ function Admin() {
 
       {/* CONTENT */}
       <div className="admin-content">
-        {active === "dashboard" && <h1>Dashboard 📊</h1>}
+        {active === "dashboard" && <h1>Welcome to the Admin Dashboard</h1>}
         {active === "burgers" && <Burgers />}
         {active === "orders" && <Orders />}
       </div>
