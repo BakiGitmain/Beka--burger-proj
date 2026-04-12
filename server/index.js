@@ -1,12 +1,12 @@
 import express from "express";
 import cors from "cors";
 import pg from "pg";
+import http from "http";
+import { Server } from "socket.io";
 const app = express();
 const port = 3000;
 
-app.use(cors({
-  origin: "http://192.168.1.3:5173",
-}));
+app.use(cors());
 app.use(express.json());
 const db = new pg.Client({
   user: "postgres",
@@ -85,19 +85,59 @@ app.put("/burgers/:id", async (req, res) => {
     res.status(500).json({ error: "Failed to update burger" });
   }
 });
+app.get("/orders", async (req, res) => {
+  const result = await db.query("SELECT * FROM orders ORDER BY id DESC");
+  res.json(result.rows);
+});
 
+app.put("/orders/:id", async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+
+  await db.query(
+    "UPDATE orders SET status = $1 WHERE id = $2",
+    [status, id]
+  );
+
+  res.json({ message: "Updated" });
+});
 app.post("/order", async (req, res) => {
   try {
-    const order = req.body;
+    const {
+      orderType,
+      customerInfo,
+      items,
+      subtotal,
+      deliveryFee,
+      packingFee,
+      total,
+    } = req.body;
 
-    console.log("Order received:", order);
+    await db.query(
+      `INSERT INTO orders 
+      (full_name, phone, second_phone, address, location, order_type, items, subtotal, delivery_fee, packing_fee, total)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      [
+        customerInfo.fullName,
+        customerInfo.phone,
+        customerInfo.secondPhone || null, // 🔥 FIX
+        customerInfo.address,
+        customerInfo.location,
+        orderType,
+        JSON.stringify(items), // 🔥 FIX (VERY IMPORTANT)
+        subtotal,
+        deliveryFee,
+        packingFee,
+        total,
+      ]
+    );
 
-    // 🔥 for now just return success
-    res.status(200).json({ message: "Order received successfully" });
+    io.emit("new-order"); // 🔥 ADD THIS LINE
+    res.status(200).json({ message: "Order saved" });
 
   } catch (err) {
-    console.log(err);
-    res.status(500).json({ error: "Failed to process order" });
+    console.log("DB ERROR:", err); // 👈 THIS WILL SHOW REAL ERROR
+    res.status(500).json({ error: "Failed to save order" });
   }
 });
 app.delete("/burgers/:id", async (req, res) => {
@@ -120,6 +160,20 @@ app.delete("/burgers/:id", async (req, res) => {
   }
 });
 
-app.listen(port,"0.0.0.0", () => {
+
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+  cors: {
+    origin: "*",
+  },
+});
+
+io.on("connection", (socket) => {
+  console.log("Admin connected");
+});
+
+server.listen(port, "0.0.0.0", () => {
   console.log(`Server running on port ${port}`);
 });

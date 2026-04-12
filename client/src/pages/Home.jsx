@@ -20,7 +20,7 @@ function Home() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://192.168.1.3:3000/burgers");
+        const res = await axios.get("/api/burgers");
         setItems(res.data);
       } catch (err) {
         console.log("Error:", err);

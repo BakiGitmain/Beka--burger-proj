@@ -117,19 +117,22 @@ const handleProceedCheckout = async () => {
 
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    await axios.post("http://192.168.1.3:3000/order", orderData);
+    await axios.post("/api/order", orderData);
 
   } catch (err) {
-    console.log(err);
-    toast.error("Something went wrong ❌");
-    return; // 🔥 IMPORTANT stop here if error
-  }
+  console.log("ERROR:", err);
+  console.log("RESPONSE:", err.response);
+  console.log("DATA:", err.response?.data);
 
-  // 🔥 MOVE THIS OUTSIDE
-setLoading(false);
+  toast.error("Something went wrong ❌");
+
+  setLoading(false); // 🔥 fix stuck loading
+  return;
+}
 
 setTimeout(() => {
-    clearCart();
+  setLoading(false); // 🔥 STOP LOADING
+  clearCart();
   setShowSuccess(true);
 }, 100);
 };

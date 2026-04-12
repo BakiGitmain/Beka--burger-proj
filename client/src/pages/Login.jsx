@@ -13,7 +13,7 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://192.168.1.3:3000/login", {
+      const res = await axios.post("/api/login", {
         username,
         password
       });

@@ -30,7 +30,7 @@ const [burgers, setBurgers] = useState([]);
 
   const fetchBurgers = async () => {
     try {
-      const res = await axios.get("http://192.168.1.3:3000/burgers");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/burgers`);
       setBurgers(res.data);
     } catch (err) {
       console.log("Error fetching burgers:", err);
@@ -77,9 +77,9 @@ const resetForm = () => {
 
     try {
       if (editingId) {
-        await axios.put(`http://localhost:3000/burgers/${editingId}`, formData);
+        await axios.put(`/api/burgers/${editingId}`, formData);
       } else {
-        await axios.post("http://localhost:3000/burgers", formData);
+        await axios.post("/api/burgers", formData);
       }
 
       await fetchBurgers();
@@ -106,7 +106,7 @@ const handleEdit = (burger) => {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`http://localhost:3000/burgers/${id}`);
+      await axios.delete(`/api/burgers/${id}`);
       await fetchBurgers();
     } catch (err) {
       console.log("Delete error:", err);

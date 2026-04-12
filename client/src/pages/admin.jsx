@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./admin.css";
 import Logo from "../assets/logo.png";
 import Burgers from "../components/manageburger";
+import Orders from "../components/Orders";
 import { 
   FaHome, 
   FaHamburger, 
@@ -107,7 +108,7 @@ function Admin() {
       <div className="admin-content">
         {active === "dashboard" && <h1>Dashboard 📊</h1>}
         {active === "burgers" && <Burgers />}
-        {active === "orders" && <h1>Orders 📦</h1>}
+        {active === "orders" && <Orders />}
       </div>
 
     </div>
