@@ -3,12 +3,18 @@ import "./header.css";
 import logo from "../assets/logo.png";
 import { FaCartArrowDown } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom"; // 🔥 ADD
-
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
 function Header() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const location = useLocation(); // 🔥 ADD
-
+  const { cart } = useContext(CartContext);
+  const totalItems = cart.reduce((total, item) => {
+  return total + item.quantity;
+}, 0);
+const navigate = useNavigate();
   return (
     <header>
       <div className="header-container">
@@ -64,9 +70,14 @@ function Header() {
         </div>
 
         <div className="cart-box">
-          <button className="chartbtn">
-            <FaCartArrowDown /> Cart
-          </button>
+            <button className="chartbtn" onClick={() => navigate("/cart")}>
+              <FaCartArrowDown />
+              <span className="cart-text">Cart</span>
+
+              {totalItems > 0 && (
+                <span className="cart-badge">{totalItems}</span>
+              )}
+            </button> 
         </div>
 
         <div

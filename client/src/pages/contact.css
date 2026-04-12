@@ -14,7 +14,20 @@
 .contact-hero h1 {
   font-size: 3rem;
 }
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #091413;
+  border-top: 3px solid #ffb300;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
 
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .contact-hero span {
   color: #ffb300;
 }

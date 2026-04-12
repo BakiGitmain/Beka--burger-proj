@@ -8,16 +8,19 @@ import { FaCartArrowDown } from "react-icons/fa";
 import { MdOutlineDeliveryDining } from "react-icons/md";
 import { FaHamburger } from "react-icons/fa";
 import { RiCustomerService2Line } from "react-icons/ri";
-
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import "../index.css";
+import toast from "react-hot-toast";
 function Home() {
 
   const [items, setItems] = useState([]);
-
+  const { addToCart } = useContext(CartContext);
   // 🔥 FETCH DATA
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://192.168.1.2:3000/burgers");
+        const res = await axios.get("http://192.168.1.3:3000/burgers");
         setItems(res.data);
       } catch (err) {
         console.log("Error:", err);
@@ -85,9 +88,17 @@ console.log(items);
                   <h2>ETB {item.price}</h2>
 
                   <div className="cart-box1">
-                    <button className="chartbtn1">
-                      <FaCartArrowDown /> Add to Cart
-                    </button>
+                  <button
+                    className="chartbtn1"
+                    onClick={() => {
+                      addToCart(item);
+                      toast.success(`${item.name} added to cart`);
+                    }
+                      
+                    }
+                  >
+                    <FaCartArrowDown /> Add to Cart
+                  </button>
                   </div>
                 </div>
               </div>

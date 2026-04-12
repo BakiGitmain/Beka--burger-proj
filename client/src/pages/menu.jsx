@@ -4,11 +4,14 @@ import "./Menu.css";
 import { FaShoppingCart } from "react-icons/fa";
 import Header from "../components/header";
 import Footer from "../components/footer";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import toast from "react-hot-toast";
 function Menu() {
   const [items, setItems] = useState([]);
   const [selectedType, setSelectedType] = useState("All");
   const [loading, setLoading] = useState(true);
-
+  const { addToCart } = useContext(CartContext);
   // 🔥 NEW: dynamic skeleton count
   const [skeletonCount, setSkeletonCount] = useState(6);
 
@@ -33,7 +36,7 @@ const handleFilter = async (type) => {
   setSelectedType(type);
 
   try {
-    const res = await axios.get("http://192.168.1.2:3000/burgers");
+    const res = await axios.get("http://192.168.1.3:3000/burgers");
     setItems(res.data);
   } catch (err) {
     console.log("Error fetching menu:", err);
@@ -47,7 +50,7 @@ const handleFilter = async (type) => {
   // 🔥 FETCH DATA (same logic)
   const fetchData = async () => {
     try {
-      const res = await axios.get("http://192.168.1.2:3000/burgers");
+      const res = await axios.get("http://192.168.1.3:3000/burgers");
 
       setTimeout(() => {
         setItems(res.data);
@@ -94,10 +97,10 @@ const filteredItems =
         item.category?.toLowerCase().includes(selectedType.toLowerCase())
       );
 
-  const handleAddToCart = (item) => {
-    console.log("Added to cart:", item);
-    alert(`${item.name} added to cart`);
-  };
+const handleAddToCart = (item) => {
+  addToCart(item);
+  toast.success(`${item.name} added to cart`);
+};
 
   return (
     <div>

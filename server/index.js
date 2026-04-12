@@ -5,7 +5,7 @@ const app = express();
 const port = 3000;
 
 app.use(cors({
-  origin: "http://192.168.1.2:5173",
+  origin: "http://192.168.1.3:5173",
 }));
 app.use(express.json());
 const db = new pg.Client({
@@ -86,7 +86,20 @@ app.put("/burgers/:id", async (req, res) => {
   }
 });
 
+app.post("/order", async (req, res) => {
+  try {
+    const order = req.body;
 
+    console.log("Order received:", order);
+
+    // 🔥 for now just return success
+    res.status(200).json({ message: "Order received successfully" });
+
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to process order" });
+  }
+});
 app.delete("/burgers/:id", async (req, res) => {
   const { id } = req.params;
 
