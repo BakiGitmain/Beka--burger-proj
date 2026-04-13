@@ -5,7 +5,6 @@
   min-height: 100vh;
 }
 
-/* 🔥 HERO */
 .contact-hero {
   text-align: center;
   margin-bottom: 60px;
@@ -37,7 +36,6 @@
   margin-top: 10px;
 }
 
-/* 🔥 MAIN LAYOUT */
 .contact-container {
   display: flex;
   gap: 40px;
@@ -46,7 +44,6 @@
   flex-wrap: wrap;
 }
 
-/* 🔥 INFO */
 .contact-info {
   display: flex;
   flex-direction: column;
@@ -77,7 +74,6 @@
   color: #bbb;
 }
 
-/* 🔥 FORM */
 .contact-form {
   background: rgba(9, 20, 19, 0.8);
   padding: 30px;
@@ -93,7 +89,6 @@
   box-shadow: 0 20px 50px rgba(0,0,0,0.7);
 }
 
-/* INPUTS */
 .contact-form input,
 .contact-form textarea {
   background: transparent;
@@ -112,7 +107,6 @@
   box-shadow: 0 0 10px rgba(255,179,0,0.3);
 }
 
-/* BUTTON */
 .contact-form button {
   background: #ffb300;
   color: black;
@@ -130,7 +124,6 @@
   box-shadow: 0 10px 25px rgba(255,179,0,0.5);
 }
 
-/* 🔥 ANIMATION */
 .fade-up {
   opacity: 0;
   transform: translateY(40px);
@@ -142,7 +135,6 @@
   transform: translateY(0);
 }
 
-/* 🔥 MOBILE */
 @media (max-width: 768px) {
 
   .contact-container {

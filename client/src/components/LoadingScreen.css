@@ -49,7 +49,6 @@
   animation: loadBar 2s ease forwards;
 }
 
-/* animations */
 @keyframes loadBar {
   to {
     width: 100%;

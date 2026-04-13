@@ -21,9 +21,9 @@ function Footer() {
 
         {/* RIGHT - LINKS */}
         <div className="footer-right">
-          <a href="#">Privacy Policy</a>
+          <a href="/privacy">Privacy Policy</a>
           <span>|</span>
-          <a href="#">Terms & Conditions</a>
+          <a href="/terms">Terms & Conditions</a>
         </div>
 
       </div>

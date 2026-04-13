@@ -4,9 +4,6 @@
     box-sizing: border-box;
 }
 
-/* =========================
-   DEFAULT / DESKTOP FIRST
-   ========================= */
 body {
     font-family: 'IBM Plex Sans KR', sans-serif;
     background: #070d0d;
@@ -41,15 +38,15 @@ body {
   top: 0;
   left: 0;
 
-  width: 35%; /* smaller = smoother */
+  width: 35%;
   height: 100%;
 
   background: linear-gradient(
     to right,
-    #091413 0%,            /* invisible start */
+    #091413 0%,
     rgba(9, 20, 19, 0.6) 30%, 
     rgba(9, 20, 19, 0.2) 60%, 
-    rgba(9, 20, 19, 0) 100%   /* fully transparent */
+    rgba(9, 20, 19, 0) 100%
   );
 
   pointer-events: none;
@@ -121,11 +118,6 @@ body {
 }
 
 
-/* =========================
-   LARGE TABLETS / SMALL LAPTOPS
-   1024px and below
-   iPad Pro portrait, tablets landscape
-   ========================= */
 @media (max-width: 1024px) {
   .upper-title {
     margin-left: 60px;
@@ -148,11 +140,6 @@ body {
 }
 
 
-/* =========================
-   TABLETS
-   912px and below
-   iPad Air, Surface Duo, many tablets
-   ========================= */
 @media (max-width: 912px) {
   .upperbody-box {
     position: relative;
@@ -192,11 +179,6 @@ body {
 }
 
 
-/* =========================
-   SMALL TABLETS / LARGE PHONES
-   820px and below
-   iPad Mini portrait, large phones
-   ========================= */
 @media (max-width: 820px) {
   .upperbody-box {
     position: relative;
@@ -242,11 +224,6 @@ body {
 }
 
 
-/* =========================
-   PHONES
-   768px and below
-   most Android phones, iPhone Plus/Pro Max widths
-   ========================= */
 @media (max-width: 768px) {
   .upperbody-box {
     position: relative;
@@ -308,10 +285,6 @@ body {
 }
 
 
-/* =========================
-   SMALL PHONES
-   600px and below
-   ========================= */
 @media (max-width: 600px) {
   .upperbody-box {
     min-height: auto;
@@ -351,10 +324,6 @@ body {
 }
 
 
-/* =========================
-   VERY SMALL PHONES
-   480px and below
-   ========================= */
 @media (max-width: 480px) {
   .upperbody-box {
     min-height: auto;
@@ -395,11 +364,6 @@ body {
 }
 
 
-/* =========================
-   EXTRA SMALL PHONES
-   390px and below
-   iPhone SE, very narrow Android
-   ========================= */
 @media (max-width: 390px) {
   .upperbody-box {
     min-height: auto;
@@ -495,37 +459,35 @@ body {
     margin-bottom: 10px;
 }
 
-/* 🔥 HOVER */
 .card:hover {
     transform: translateY(-6px);
     box-shadow: 0 14px 30px rgba(0,0,0,0.4);
 }
 .card img {
-    width: 100%;       /* 🔥 FIX */
-    height: 220px;     /* 🔥 FIX */
-    object-fit: cover; /* 🔥 KEY */
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
     margin-bottom: 10px;
     display: block;
 
     transition: transform 0.4s ease;
 }
 
-/* 🔥 IMAGE ZOOM */
 .card:hover img {
-    transform: scale(1.05); /* 🔥 softer = cleaner */
+    transform: scale(1.05);
 }
 .card::before {
   content: "";
   position: absolute;
   inset: 0;
 
-  background: url("/your-texture.png"); /* 🔥 your image */
+  background: url("/your-texture.png");
   background-size: cover;
   background-position: center;
 
-  opacity: 0.08; /* 🔥 VERY IMPORTANT (low!) */
+  opacity: 0.08;
   
-  mix-blend-mode: overlay; /* 🔥 magic */
+  mix-blend-mode: overlay;
 
   pointer-events: none;
   z-index: 1;
@@ -534,8 +496,8 @@ body {
     position: relative;
 }
 .card p {
-    white-space: normal;      /* allow wrapping */
-    word-wrap: break-word;    /* break long words */
+    white-space: normal;
+    word-wrap: break-word;
     overflow-wrap: break-word;
     margin-bottom: 10px;
       color: #E2E8CE;
@@ -611,20 +573,18 @@ body {
     margin-left: 10%;
 }
 
-/* 🔥 ADD THIS (IMPORTANT) */
 .delivery-cards {
     display: flex;
     align-items: center;
     gap: 20px;
 
-    flex: 1 1 250px;   /* 🔥 smaller base */
-    max-width: 300px;  /* 🔥 limit width */
+    flex: 1 1 250px;
+    max-width: 300px;
 }
 
-/* 📱 TABLET */
 @media (max-width: 768px) {
   .delivery-box {
-    justify-content: center;  /* 🔥 fixes spacing when wrapping */
+    justify-content: center;
   }
 
   .delivery-cards {
@@ -632,10 +592,9 @@ body {
   }
 }
 
-/* 📱 MOBILE */
 @media (max-width: 500px) {
   .delivery-box {
-    flex-direction: column;   /* 🔥 stack */
+    flex-direction: column;
     align-items: center;
   }
 
@@ -646,7 +605,6 @@ body {
   }
 }
 
-/* 🔥 YOUR ORIGINAL (unchanged) */
 .dilivery-icon {
   display: flex;
   justify-content: center;
@@ -678,7 +636,7 @@ body {
   padding: 6px 12px;
   border-radius: 999px;
 
-  background: rgba(255, 179, 0, 0.9); /* 🔥 yellow */
+  background: rgba(255, 179, 0, 0.9);
   color: #111;
 
   font-size: 0.75rem;

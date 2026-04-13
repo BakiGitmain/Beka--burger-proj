@@ -10,6 +10,8 @@ import AdminRoute from "./pages/AdminRoute";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 import LoadingScreen from "./components/LoadingScreen";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -18,7 +20,7 @@ function App() {
     const handleLoad = () => {
       setTimeout(() => {
         setLoading(false);
-      }, 2000); // ⏱ change time here
+      }, 2000);
     };
 
     if (document.readyState === "complete") {
@@ -32,7 +34,6 @@ function App() {
     };
   }, []);
 
-  // 🔥 SHOW LOADING FIRST
   if (loading) {
     return <LoadingScreen />;
   }
@@ -45,6 +46,8 @@ function App() {
       <Route path="/contact" element={<Contact />} />
       <Route path="/login" element={<Login />} />
       <Route path="/cart" element={<Cart />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
       <Route
         path="/admin"
         element={

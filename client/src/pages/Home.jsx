@@ -38,7 +38,6 @@ function Home() {
     <div>
       <Header />
 
-      {/* HERO */}
       <div className="upperbody-box">
         <motion.div
           className="upper-title"
@@ -72,7 +71,6 @@ function Home() {
         </motion.div>
       </div>
 
-      {/* POPULAR SECTION */}
       <div className="popular-box">
         <motion.div
           className="popular-text"

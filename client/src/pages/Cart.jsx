@@ -5,7 +5,8 @@ import Footer from "../components/footer";
 import { CartContext } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import axios from "axios"; 
+import axios from "axios";
+import { motion } from "motion/react";
 import {
   FaPlus,
   FaMinus,
@@ -13,8 +14,6 @@ import {
   FaArrowRight,
   FaShoppingBag,
   FaMapMarkerAlt,
-  FaPhoneAlt,
-  FaUser,
   FaStore,
   FaMotorcycle,
   FaUtensils,
@@ -22,8 +21,9 @@ import {
 
 function Cart() {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);  
+  const [loading, setLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+
   const {
     cart,
     increaseQuantity,
@@ -91,58 +91,62 @@ function Cart() {
     return true;
   }, [customerInfo, orderType]);
 
-const handleProceedCheckout = async () => {
-  if (cart.length === 0) {
-    alert("Cart is empty");
-    return;
-  }
+  const handleProceedCheckout = async () => {
+    if (cart.length === 0) {
+      alert("Cart is empty");
+      return;
+    }
 
-  if (!formIsValid) {
-    alert("Fill all required fields");
-    return;
-  }
+    if (!formIsValid) {
+      alert("Fill all required fields");
+      return;
+    }
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const orderData = {
-      orderType,
-      customerInfo,
-      items: cart,
-      subtotal,
-      deliveryFee,
-      packingFee,
-      total: grandTotal,
-    };
+      const orderData = {
+        orderType,
+        customerInfo,
+        items: cart,
+        subtotal,
+        deliveryFee,
+        packingFee,
+        total: grandTotal,
+      };
 
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    await axios.post("/api/order", orderData);
+      await axios.post("/api/order", orderData);
+    } catch (err) {
+      console.log("ERROR:", err);
+      console.log("RESPONSE:", err.response);
+      console.log("DATA:", err.response?.data);
 
-  } catch (err) {
-  console.log("ERROR:", err);
-  console.log("RESPONSE:", err.response);
-  console.log("DATA:", err.response?.data);
+      toast.error("Something went wrong ❌");
+      setLoading(false);
+      return;
+    }
 
-  toast.error("Something went wrong ❌");
-
-  setLoading(false); // 🔥 fix stuck loading
-  return;
-}
-
-setTimeout(() => {
-  setLoading(false); // 🔥 STOP LOADING
-  clearCart();
-  setShowSuccess(true);
-}, 100);
-};
+    setTimeout(() => {
+      setLoading(false);
+      clearCart();
+      setShowSuccess(true);
+    }, 100);
+  };
 
   return (
     <div>
       <Header />
 
       <section className="cart-page">
-        <div className="cart-topbar">
+        <motion.div
+          className="cart-topbar"
+          initial={{ y: 60, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <div>
             <h1 className="cart-main-title">Your Cart & Checkout</h1>
             <p className="cart-subtitle">
@@ -157,10 +161,16 @@ setTimeout(() => {
             <FaShoppingBag />
             Go Back Shopping
           </button>
-        </div>
+        </motion.div>
 
         <div className="cart-layout">
-          <div className="cart-left">
+          <motion.div
+            className="cart-left"
+            initial={{ x: -90, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.15 }}
+          >
             <div className="cart-panel">
               <div className="section-title-row">
                 <h2>Order Items</h2>
@@ -170,7 +180,13 @@ setTimeout(() => {
               </div>
 
               {cart.length === 0 ? (
-                <div className="empty-cart-box">
+                <motion.div
+                  className="empty-cart-box"
+                  initial={{ y: 60, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                  viewport={{ once: true }}
+                >
                   <div className="empty-cart-icon">
                     <FaShoppingBag />
                   </div>
@@ -184,11 +200,22 @@ setTimeout(() => {
                     <FaArrowRight />
                     Go to Menu
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <div className="cart-items-list">
-                  {cart.map((item) => (
-                    <div className="cart-card" key={item.id}>
+                  {cart.map((item, index) => (
+                    <motion.div
+                      className="cart-card"
+                      key={item.id}
+                      initial={{ y: 70, opacity: 0 }}
+                      whileInView={{ y: 0, opacity: 1 }}
+                      transition={{
+                        duration: 0.65,
+                        ease: "easeOut",
+                        delay: index * 0.08,
+                      }}
+                      viewport={{ once: true, amount: 0.15 }}
+                    >
                       <div className="cart-card-image-wrap">
                         <img src={item.image_url} alt={item.name} />
                       </div>
@@ -239,14 +266,20 @@ setTimeout(() => {
                           <FaTrash />
                         </button>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="cart-right">
+          <motion.div
+            className="cart-right"
+            initial={{ x: 90, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+            viewport={{ once: true, amount: 0.15 }}
+          >
             <div className="cart-panel summary-panel">
               <div className="section-title-row">
                 <h2>Checkout Details</h2>
@@ -295,9 +328,7 @@ setTimeout(() => {
                 <label className="checkout-label">Customer Information</label>
 
                 <div className="input-group">
-                  <span className="input-icon">
-                    
-                  </span>
+                  <span className="input-icon"></span>
                   <input
                     type="text"
                     name="fullName"
@@ -308,9 +339,7 @@ setTimeout(() => {
                 </div>
 
                 <div className="input-group">
-                  <span className="input-icon">
-                    
-                  </span>
+                  <span className="input-icon"></span>
                   <input
                     type="text"
                     name="phone"
@@ -321,9 +350,7 @@ setTimeout(() => {
                 </div>
 
                 <div className="input-group">
-                  <span className="input-icon">
-                    
-                  </span>
+                  <span className="input-icon"></span>
                   <input
                     type="text"
                     name="secondPhone"
@@ -336,9 +363,7 @@ setTimeout(() => {
                 {orderType === "delivery" && (
                   <>
                     <div className="input-group">
-                      <span className="input-icon">
-                        
-                      </span>
+                      <span className="input-icon"></span>
                       <input
                         type="text"
                         name="address"
@@ -411,17 +436,13 @@ setTimeout(() => {
                 </div>
               </div>
 
-                <button
+              <button
                 className="checkout-btn"
                 onClick={handleProceedCheckout}
                 disabled={loading}
-                >
-                {loading ? (
-                    <span className="loader"></span>
-                ) : (
-                    "Proceed Checkout →"
-                )}
-                </button>
+              >
+                {loading ? <span className="loader"></span> : "Proceed Checkout →"}
+              </button>
 
               <button
                 className="back-shopping-btn bottom-back-btn"
@@ -432,32 +453,31 @@ setTimeout(() => {
                 Go Back Shopping
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <Footer />
+
       {showSuccess && (
-  <div className="success-overlay">
-    <div className="success-modal">
+        <div className="success-overlay">
+          <div className="success-modal">
+            <div className="success-icon">✔</div>
 
-      <div className="success-icon">✔</div>
+            <h2>Order Successful</h2>
+            <p>Please wait for a confirmation call</p>
 
-      <h2>Order Successful</h2>
-      <p>Please wait for a confirmation call</p>
-
-      <button
-        onClick={() => {
-          setShowSuccess(false);
-          navigate("/menu");
-        }}
-      >
-        Back to Menu
-      </button>
-
-    </div>
-  </div>
-)}
+            <button
+              onClick={() => {
+                setShowSuccess(false);
+                navigate("/menu");
+              }}
+            >
+              Back to Menu
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
